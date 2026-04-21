@@ -1,5 +1,7 @@
 package ediae.practica.demohibernate.services;
 
+import ediae.practica.demohibernate.controllers.ClienteDTO;
+import ediae.practica.demohibernate.controllers.ClientePostDTO;
 import ediae.practica.demohibernate.entities.ClienteEntity;
 
 public class ClienteModel {
@@ -42,6 +44,14 @@ public class ClienteModel {
 
     public static ClienteModel fromEntity(ClienteEntity clienteEntity) {
         return new ClienteModel(clienteEntity.getId(), clienteEntity.getNombre(), clienteEntity.getEmail());
+    }
+
+    public static ClienteModel fromDTO(ClienteDTO clienteDTO) {
+        return new ClienteModel(clienteDTO.getId(), clienteDTO.getNombre(), clienteDTO.getEmail());
+    }
+
+    public static ClienteModel fromPostDTO(ClientePostDTO  clientePostDTO) {
+        return new ClienteModel(null, clientePostDTO.getNombre(), clientePostDTO.getEmail());
     }
 
 }
