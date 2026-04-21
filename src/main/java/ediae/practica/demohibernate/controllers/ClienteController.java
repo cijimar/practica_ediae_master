@@ -22,10 +22,27 @@ public class ClienteController {
                 .toList();
     }
 
+    @GetMapping("/clientes/{id}")
+    public ClienteDTO getClienteById(@PathVariable Long id) {
+        return ClienteDTO.fromModel(clienteService.getClienteById(id));
+    }
+
     @PostMapping("/clientes")
     public ClienteDTO createCliente(@RequestBody ClientePostDTO clienteDTO) {
         return ClienteDTO.fromModel(clienteService.createCliente(ClienteModel.fromPostDTO(clienteDTO)));
     }
+
+    @PutMapping("/clientes/{id}")
+    public ClienteDTO updateCliente(@PathVariable Long id, @RequestBody ClienteDTO clienteDTO) {      
+        return ClienteDTO.fromModel(clienteService.updateCliente(id, ClienteModel.fromDTO(clienteDTO)));
+    }
+
+    @DeleteMapping("/clientes/{id}")
+    public void deleteCliente(@PathVariable Long id) {
+        clienteService.deleteCliente(id);
+    }
+
+
 
 
 
