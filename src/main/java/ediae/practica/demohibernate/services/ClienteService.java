@@ -11,7 +11,6 @@ import ediae.practica.demohibernate.entities.ClienteEntity;
 import ediae.practica.demohibernate.repositories.ClientesRepository;
 
 @Service
-
 public class ClienteService {
 
     @Autowired
@@ -32,7 +31,7 @@ public class ClienteService {
     }
 
     public ClienteModel createCliente(ClienteModel cliente) {
-        ClienteEntity clienteEntity = new ClientesEntity();
+        ClienteEntity clienteEntity = new ClienteEntity();
         clienteEntity.setNombre(cliente.getNombre());
         clienteEntity.setEmail(cliente.getEmail());
 
@@ -52,13 +51,18 @@ public class ClienteService {
 
         Optional<ClienteEntity> optionalCliente = clientesRepository.findById(id);
         if (optionalCliente.isPresent()) {
-            ClienteEntity existingCliente = optionalCliente.get();
-            existingCliente.setNombre(cliente.getNombre());
-            existingCliente.setEmail(cliente.getEmail());
-            return ClienteModel.fromEntity(clientesRepository.save(existingCliente));
+            ClienteEntity clienteEntity = optionalCliente.get();
+            clienteEntity.setNombre(cliente.getNombre());
+            clienteEntity.setEmail(cliente.getEmail());
+            return ClienteModel.fromEntity(clientesRepository.save(clienteEntity));
         } else {
             return null; // O lanzar una excepción personalizada
         }
+    }
+
+    public void deleteCliente(Long id) {
+        // Lógica para eliminar un cliente
+        clientesRepository.deleteById(id);
     }
 
     

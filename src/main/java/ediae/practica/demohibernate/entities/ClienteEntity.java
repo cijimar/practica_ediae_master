@@ -20,6 +20,9 @@ public class ClienteEntity {
         this.email = email;
     }
 
+    public ClienteEntity() {
+    }
+
     public Long getId() {
         return id;
     }
